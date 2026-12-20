@@ -1,4 +1,4 @@
-# createJsonTool の開発メモ
+# Mockpus の開発メモ
 
 - API追加時は docs/api-definition.md と prompts/create-api.md を参照し、対象の projects/<名前>/ に定義とレスポンス例を追加する。
 - アプリ固有の処理を src/ に書かない。選択値は settings/*.yaml、複数操作の切り替えは scenarios/*.yaml に記述する。
