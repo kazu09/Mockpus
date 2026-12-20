@@ -28,3 +28,14 @@ npm start -- --project sample-social --port 3002
 ```
 
 Two instances of one project share files even on different ports. Use separate project directories to keep settings independent. Share definitions and fictional data. Exclude `logs/`, `.certs/` and the checkout’s `.runtime/`.
+
+## Share a private copy
+
+If you want to maintain a private copy, create an empty private repository. Run these commands in a fresh clone with an origin remote and no upstream remote. Replace PRIVATE_REPOSITORY_URL with the destination URL. Review the history and destination before pushing.
+
+```sh
+git remote rename origin upstream
+git remote add origin PRIVATE_REPOSITORY_URL
+git remote -v
+git push -u origin main
+```

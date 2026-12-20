@@ -2,7 +2,7 @@
 
 対象バージョン **Mockpus v0.1.0-beta.1** <!-- mockpus-version -->
 
-[English](en/README.md) · [リポジトリ](../README.md)
+[English](en/README.md) · [日本語README](../README.ja.md)
 
 初めて使う方は[最初の API を動かす](getting-started.md)から始めてください。npm コマンドはリポジトリ直下で実行します。
 

@@ -28,3 +28,14 @@ npm start -- --project sample-social --port 3002
 ```
 
 同じプロジェクトを別ポートで起動してもファイルは共通です。個別管理には別名のプロジェクトを使います。チームで共有する際は定義と架空のデータだけを共有し、`logs/`、`.certs/`、リポジトリ直下の `.runtime/` は除外します。
+
+## 非公開リポジトリでの管理
+
+非公開のコピーを管理したい場合は空の非公開リポジトリを用意します。origin があり upstream がない新しいクローンで、PRIVATE_REPOSITORY_URL を宛先の URL に置き換えます。送信前に履歴と宛先を確認してください。
+
+```sh
+git remote rename origin upstream
+git remote add origin PRIVATE_REPOSITORY_URL
+git remote -v
+git push -u origin main
+```
