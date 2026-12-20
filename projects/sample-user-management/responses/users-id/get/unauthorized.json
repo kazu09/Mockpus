@@ -1,0 +1,4 @@
+{
+  "code": "unauthorized",
+  "message": "認証が必要です"
+}

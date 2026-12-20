@@ -1,0 +1,52 @@
+get:
+  operationId: downloadMedia
+  summary: PNGダウンロード
+  responses:
+    '200':
+      description: 画像
+      content:
+        image/png:
+          schema: { type: string, format: binary }
+          examples:
+            normal:
+              externalValue: ../responses/media/get/sample.png
+    '503':
+      description: メンテナンス
+      content:
+        application/json:
+          examples:
+            maintenance:
+              value: { message: "画像を取得できません" }
+post:
+  operationId: uploadMedia
+  summary: 画像アップロードの通信テスト
+  requestBody:
+    content:
+      multipart/form-data:
+        schema:
+          type: object
+          properties:
+            image: { type: string, format: binary }
+            caption: { type: string }
+  responses:
+    '201':
+      description: アップロード成功
+      content:
+        application/json:
+          examples:
+            success:
+              value: { id: 1, url: /media }
+    '400':
+      description: 画像を確認してください
+      content:
+        application/json:
+          examples:
+            invalid:
+              value: { message: "image フィールドにPNGを指定してください" }
+    '503':
+      description: メンテナンス
+      content:
+        application/json:
+          examples:
+            maintenance:
+              value: { message: "画像を送信できません" }

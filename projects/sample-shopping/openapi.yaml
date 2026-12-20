@@ -1,0 +1,15 @@
+openapi: 3.1.0
+info:
+  title: Shopping API
+  version: 1.0.0
+paths:
+  /login:
+    $ref: ./paths/login.yaml
+  /products:
+    $ref: ./paths/products.yaml
+  /products/{id}:
+    $ref: ./paths/products-id.yaml
+  /cart:
+    $ref: ./paths/cart.yaml
+  /orders:
+    $ref: ./paths/orders.yaml

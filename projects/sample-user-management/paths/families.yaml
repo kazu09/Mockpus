@@ -1,0 +1,48 @@
+get:
+  operationId: getFamilies
+  summary: 家族一覧取得
+  responses:
+    "200":
+      description: 取得成功
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../schemas/Family.yaml
+          examples:
+            normal:
+              summary: 通常データ
+              externalValue: ../responses/families/normal.json
+            empty:
+              summary: データなし
+              externalValue: ../responses/families/empty.json
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/families/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/families/forbidden.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              summary: 内部エラー
+              externalValue: ../responses/families/error.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/families/maintenance.json

@@ -1,0 +1,2 @@
+GET /products/{id}: soldOut
+POST /orders: failed

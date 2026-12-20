@@ -1,0 +1,15 @@
+GET /timeline:
+  pattern: first
+  delay: [100, 500]
+  rules:
+    - when: { query: { page: 2 } }
+      then: last
+    - when: { headers: { X-Demo: broken } }
+      then: { fault: invalidJson }
+    - when: { headers: { X-Demo: offline } }
+      then: { fault: disconnect }
+POST /media:
+  status: 400
+  rules:
+    - when: { files: { image: { type: image/png } } }
+      then: 201

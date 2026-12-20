@@ -1,0 +1,202 @@
+get:
+  operationId: getUser
+  summary: ユーザー詳細
+  responses:
+    "200":
+      description: 成功
+      content:
+        application/json:
+          examples:
+            normal:
+              externalValue: ../responses/users-id/get/normal.json
+            nullable:
+              externalValue: ../responses/users-id/get/nullable.json
+            missing:
+              externalValue: ../responses/users-id/get/missing.json
+            wrongType:
+              externalValue: ../responses/users-id/get/wrongType.json
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/users-id/get/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/users-id/get/forbidden.json
+    "404":
+      description: エラー
+      content:
+        application/json:
+          examples:
+            notFound:
+              externalValue: ../responses/users-id/get/notFound.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              externalValue: ../responses/users-id/get/serverError.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/users-id/get/maintenance.json
+  parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+put:
+  operationId: updateUser
+  summary: ユーザー更新
+  responses:
+    "200":
+      description: 成功
+      content:
+        application/json:
+          examples:
+            success:
+              externalValue: ../responses/users-id/put/success.json
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/users-id/put/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/users-id/put/forbidden.json
+    "409":
+      description: エラー
+      content:
+        application/json:
+          examples:
+            conflict:
+              externalValue: ../responses/users-id/put/conflict.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              externalValue: ../responses/users-id/put/serverError.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/users-id/put/maintenance.json
+  parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+patch:
+  operationId: editUser
+  summary: ユーザー部分更新
+  responses:
+    "200":
+      description: 成功
+      content:
+        application/json:
+          examples:
+            success:
+              externalValue: ../responses/users-id/patch/success.json
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/users-id/patch/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/users-id/patch/forbidden.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              externalValue: ../responses/users-id/patch/serverError.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/users-id/patch/maintenance.json
+  parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+delete:
+  operationId: deleteUser
+  summary: ユーザー削除
+  responses:
+    "204":
+      description: 成功
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/users-id/delete/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/users-id/delete/forbidden.json
+    "404":
+      description: エラー
+      content:
+        application/json:
+          examples:
+            notFound:
+              externalValue: ../responses/users-id/delete/notFound.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              externalValue: ../responses/users-id/delete/serverError.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/users-id/delete/maintenance.json
+  parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string

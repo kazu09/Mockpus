@@ -1,0 +1,47 @@
+get:
+  operationId: followers
+  summary: フォロワー
+  responses:
+    "200":
+      description: 成功
+      content:
+        application/json:
+          examples:
+            normal:
+              externalValue: ../responses/users-id-followers/normal.json
+            empty:
+              externalValue: ../responses/users-id-followers/empty.json
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/users-id-followers/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/users-id-followers/forbidden.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              externalValue: ../responses/users-id-followers/serverError.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/users-id-followers/maintenance.json
+  parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string

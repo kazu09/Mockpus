@@ -1,0 +1,85 @@
+post:
+  operationId: createOrder
+  summary: 注文
+  responses:
+    "201":
+      description: 成功
+      content:
+        application/json:
+          examples:
+            success:
+              externalValue: ../responses/orders/post/success.json
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/orders/post/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/orders/post/forbidden.json
+    "409":
+      description: エラー
+      content:
+        application/json:
+          examples:
+            failed:
+              externalValue: ../responses/orders/post/failed.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              externalValue: ../responses/orders/post/serverError.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/orders/post/maintenance.json
+get:
+  operationId: getOrders
+  summary: 注文履歴
+  responses:
+    "200":
+      description: 成功
+      content:
+        application/json:
+          examples:
+            normal:
+              externalValue: ../responses/orders/get/normal.json
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/orders/get/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/orders/get/forbidden.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              externalValue: ../responses/orders/get/serverError.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/orders/get/maintenance.json

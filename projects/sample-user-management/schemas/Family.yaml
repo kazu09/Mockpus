@@ -1,0 +1,30 @@
+type: object
+required: [id]
+properties:
+  id:
+    type: string
+  father:
+    type: object
+    properties:
+      f_name:
+        type: string
+      f_age:
+        type: string
+  mother:
+    type: object
+    properties:
+      m_name:
+        type: string
+      m_age:
+        type: string
+  children:
+    type: array
+    items:
+      type: object
+      properties:
+        sex:
+          type: string
+        c_name:
+          type: string
+        c_age:
+          type: string

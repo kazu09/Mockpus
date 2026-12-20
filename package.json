@@ -1,0 +1,37 @@
+{
+  "name": "create-json-tool",
+  "version": "0.1.0-beta.1",
+  "description": "ローカル環境で動作するモックAPIサーバー",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "version": "node scripts/sync-docs-version.ts",
+    "start": "node src/index.ts start",
+    "logs": "node src/index.ts logs",
+    "cert": "node src/index.ts cert",
+    "dev": "node scripts/dev.ts",
+    "create": "node src/index.ts create",
+    "list": "node src/index.ts list",
+    "generate": "node src/index.ts generate",
+    "validate": "node src/index.ts validate",
+    "status": "node src/index.ts status",
+    "stop": "node src/index.ts stop",
+    "stop:all": "node src/index.ts stop:all",
+    "restart": "node src/index.ts restart",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/unit/*.test.ts tests/integration/*.test.ts",
+    "test:core": "node --test tests/unit/*.test.ts"
+  },
+  "dependencies": {
+    "@fastify/busboy": "^3.2.7",
+    "express": "^5.3.0",
+    "swagger-ui-dist": "^5.36.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

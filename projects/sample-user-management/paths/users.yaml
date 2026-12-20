@@ -1,0 +1,99 @@
+get:
+  operationId: getUsers
+  summary: ユーザー一覧取得
+  responses:
+    "200":
+      description: 取得成功
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../schemas/User.yaml
+          examples:
+            normal:
+              summary: 通常データ
+              externalValue: ../responses/users/get/normal.json
+            empty:
+              summary: データなし
+              externalValue: ../responses/users/get/empty.json
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/users/get/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/users/get/forbidden.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              summary: 内部エラー
+              externalValue: ../responses/users/get/error.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/users/get/maintenance.json
+post:
+  operationId: createUser
+  summary: ユーザー作成
+  responses:
+    "201":
+      description: 成功
+      content:
+        application/json:
+          examples:
+            success:
+              externalValue: ../responses/users/post/success.json
+      headers:
+        X-Mock-Source:
+          schema:
+            type: string
+          example: sample
+    "400":
+      description: エラー
+      content:
+        application/json:
+          examples:
+            validationError:
+              externalValue: ../responses/users/post/validationError.json
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/users/post/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/users/post/forbidden.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              externalValue: ../responses/users/post/serverError.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/users/post/maintenance.json

@@ -1,0 +1,4 @@
+GET /timeline:
+  pattern: large
+  delay: 1000
+GET /posts/{id}/comments: empty

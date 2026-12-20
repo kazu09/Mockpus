@@ -1,0 +1,41 @@
+get:
+  operationId: getCart
+  summary: カート
+  responses:
+    "200":
+      description: 成功
+      content:
+        application/json:
+          examples:
+            normal:
+              externalValue: ../responses/cart/normal.json
+            empty:
+              externalValue: ../responses/cart/empty.json
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/cart/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/cart/forbidden.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              externalValue: ../responses/cart/serverError.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/cart/maintenance.json

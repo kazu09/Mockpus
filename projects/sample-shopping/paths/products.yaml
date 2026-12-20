@@ -1,0 +1,41 @@
+get:
+  operationId: getProducts
+  summary: 商品一覧
+  responses:
+    "200":
+      description: 成功
+      content:
+        application/json:
+          examples:
+            normal:
+              externalValue: ../responses/products/normal.json
+            empty:
+              externalValue: ../responses/products/empty.json
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/products/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/products/forbidden.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              externalValue: ../responses/products/serverError.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/products/maintenance.json

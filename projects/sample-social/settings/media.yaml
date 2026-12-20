@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../settings.schema.json
+# delay はミリ秒。省略時は config.yaml の global.delay。sequence は最後の応答を維持します。
+
+# PNGダウンロード
+# 200 normal — 画像
+# 503 maintenance — メンテナンス
+GET /media:
+  status: 200
+  pattern: normal
+
+# 画像アップロードの通信テスト
+# 201 success — アップロード成功
+# 400 invalid — 画像を確認してください
+# 503 maintenance — メンテナンス
+POST /media:
+  status: 201
+  pattern: success

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../settings.schema.json
+# delay はミリ秒。省略時は config.yaml の global.delay。sequence は最後の応答を維持します。
+
+# ユーザー詳細
+# 200 normal — 成功
+# 200 nullable — 成功
+# 200 missing — 成功
+# 200 wrongType — 成功
+# 401 unauthorized — 認証が必要です
+# 403 forbidden — アクセス権がありません
+# 404 notFound — エラー
+# 500 serverError — サーバーエラー
+# 503 maintenance — メンテナンス中
+GET /users/{id}:
+  status: 200
+  pattern: normal
+
+# ユーザー更新
+# 200 success — 成功
+# 401 unauthorized — 認証が必要です
+# 403 forbidden — アクセス権がありません
+# 409 conflict — エラー
+# 500 serverError — サーバーエラー
+# 503 maintenance — メンテナンス中
+PUT /users/{id}:
+  status: 200
+  pattern: success
+
+# ユーザー部分更新
+# 200 success — 成功
+# 401 unauthorized — 認証が必要です
+# 403 forbidden — アクセス権がありません
+# 500 serverError — サーバーエラー
+# 503 maintenance — メンテナンス中
+PATCH /users/{id}:
+  status: 200
+  pattern: success
+
+# ユーザー削除
+# 204 noContent — 成功
+# 401 unauthorized — 認証が必要です
+# 403 forbidden — アクセス権がありません
+# 404 notFound — エラー
+# 500 serverError — サーバーエラー
+# 503 maintenance — メンテナンス中
+DELETE /users/{id}:
+  status: 204
+  pattern: noContent

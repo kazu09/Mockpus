@@ -1,0 +1,4296 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "GET /timeline": {
+      "description": "タイムライン",
+      "anyOf": [
+        {
+          "type": "integer",
+          "enum": [
+            200,
+            401,
+            403,
+            500,
+            503
+          ]
+        },
+        {
+          "type": "string",
+          "enum": [
+            "first",
+            "last",
+            "large",
+            "empty",
+            "unauthorized",
+            "forbidden",
+            "serverError",
+            "maintenance"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "integer",
+              "enum": [
+                200,
+                401,
+                403,
+                500,
+                503
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "enum": [
+                "first",
+                "last",
+                "large",
+                "empty",
+                "unauthorized",
+                "forbidden",
+                "serverError",
+                "maintenance"
+              ]
+            },
+            "delay": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600000
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 600000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ],
+              "description": "遅延時間（ミリ秒）または [最小, 最大]"
+            },
+            "fault": {
+              "enum": [
+                "disconnect",
+                "invalidJson"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 200
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "first",
+                      "last",
+                      "large",
+                      "empty"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 401
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "unauthorized"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 403
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "forbidden"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 500
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "serverError"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 503
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "maintenance"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "sequence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "delay": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 600000
+            },
+            "sequence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "enum": [
+                      200,
+                      401,
+                      403,
+                      500,
+                      503
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "enum": [
+                      "first",
+                      "last",
+                      "large",
+                      "empty",
+                      "unauthorized",
+                      "forbidden",
+                      "serverError",
+                      "maintenance"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "status": {
+                        "type": "integer",
+                        "enum": [
+                          200,
+                          401,
+                          403,
+                          500,
+                          503
+                        ]
+                      },
+                      "pattern": {
+                        "type": "string",
+                        "enum": [
+                          "first",
+                          "last",
+                          "large",
+                          "empty",
+                          "unauthorized",
+                          "forbidden",
+                          "serverError",
+                          "maintenance"
+                        ]
+                      },
+                      "delay": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 600000
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 600000
+                            },
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        ],
+                        "description": "遅延時間（ミリ秒）または [最小, 最大]"
+                      },
+                      "fault": {
+                        "enum": [
+                          "disconnect",
+                          "invalidJson"
+                        ]
+                      }
+                    },
+                    "allOf": [
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 200
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "first",
+                                "last",
+                                "large",
+                                "empty"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 401
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "unauthorized"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 403
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "forbidden"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 500
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "serverError"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 503
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "maintenance"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "integer",
+              "enum": [
+                200,
+                401,
+                403,
+                500,
+                503
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "enum": [
+                "first",
+                "last",
+                "large",
+                "empty",
+                "unauthorized",
+                "forbidden",
+                "serverError",
+                "maintenance"
+              ]
+            },
+            "delay": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600000
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 600000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ],
+              "description": "遅延時間（ミリ秒）または [最小, 最大]"
+            },
+            "fault": {
+              "enum": [
+                "disconnect",
+                "invalidJson"
+              ]
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "when",
+                  "then"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "when": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "additionalProperties": false,
+                    "properties": {
+                      "params": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "query": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "headers": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "body": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "files": {
+                        "type": "object",
+                        "minProperties": 1
+                      }
+                    }
+                  },
+                  "then": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "enum": [
+                          200,
+                          401,
+                          403,
+                          500,
+                          503
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "first",
+                          "last",
+                          "large",
+                          "empty",
+                          "unauthorized",
+                          "forbidden",
+                          "serverError",
+                          "maintenance"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "status": {
+                            "type": "integer",
+                            "enum": [
+                              200,
+                              401,
+                              403,
+                              500,
+                              503
+                            ]
+                          },
+                          "pattern": {
+                            "type": "string",
+                            "enum": [
+                              "first",
+                              "last",
+                              "large",
+                              "empty",
+                              "unauthorized",
+                              "forbidden",
+                              "serverError",
+                              "maintenance"
+                            ]
+                          },
+                          "delay": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 600000
+                              },
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 600000
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            ],
+                            "description": "遅延時間（ミリ秒）または [最小, 最大]"
+                          },
+                          "fault": {
+                            "enum": [
+                              "disconnect",
+                              "invalidJson"
+                            ]
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 200
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "first",
+                                    "last",
+                                    "large",
+                                    "empty"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 401
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "unauthorized"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 403
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "forbidden"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 500
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "serverError"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 503
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "maintenance"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "minItems": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 200
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "first",
+                      "last",
+                      "large",
+                      "empty"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 401
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "unauthorized"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 403
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "forbidden"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 500
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "serverError"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 503
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "maintenance"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "required": [
+            "rules"
+          ]
+        }
+      ]
+    },
+    "GET /media": {
+      "description": "PNGダウンロード",
+      "anyOf": [
+        {
+          "type": "integer",
+          "enum": [
+            200,
+            503
+          ]
+        },
+        {
+          "type": "string",
+          "enum": [
+            "normal",
+            "maintenance"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "integer",
+              "enum": [
+                200,
+                503
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "maintenance"
+              ]
+            },
+            "delay": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600000
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 600000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ],
+              "description": "遅延時間（ミリ秒）または [最小, 最大]"
+            },
+            "fault": {
+              "enum": [
+                "disconnect",
+                "invalidJson"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 200
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "normal"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 503
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "maintenance"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "sequence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "delay": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 600000
+            },
+            "sequence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "enum": [
+                      200,
+                      503
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "enum": [
+                      "normal",
+                      "maintenance"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "status": {
+                        "type": "integer",
+                        "enum": [
+                          200,
+                          503
+                        ]
+                      },
+                      "pattern": {
+                        "type": "string",
+                        "enum": [
+                          "normal",
+                          "maintenance"
+                        ]
+                      },
+                      "delay": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 600000
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 600000
+                            },
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        ],
+                        "description": "遅延時間（ミリ秒）または [最小, 最大]"
+                      },
+                      "fault": {
+                        "enum": [
+                          "disconnect",
+                          "invalidJson"
+                        ]
+                      }
+                    },
+                    "allOf": [
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 200
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "normal"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 503
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "maintenance"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "integer",
+              "enum": [
+                200,
+                503
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "maintenance"
+              ]
+            },
+            "delay": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600000
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 600000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ],
+              "description": "遅延時間（ミリ秒）または [最小, 最大]"
+            },
+            "fault": {
+              "enum": [
+                "disconnect",
+                "invalidJson"
+              ]
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "when",
+                  "then"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "when": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "additionalProperties": false,
+                    "properties": {
+                      "params": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "query": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "headers": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "body": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "files": {
+                        "type": "object",
+                        "minProperties": 1
+                      }
+                    }
+                  },
+                  "then": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "enum": [
+                          200,
+                          503
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "normal",
+                          "maintenance"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "status": {
+                            "type": "integer",
+                            "enum": [
+                              200,
+                              503
+                            ]
+                          },
+                          "pattern": {
+                            "type": "string",
+                            "enum": [
+                              "normal",
+                              "maintenance"
+                            ]
+                          },
+                          "delay": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 600000
+                              },
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 600000
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            ],
+                            "description": "遅延時間（ミリ秒）または [最小, 最大]"
+                          },
+                          "fault": {
+                            "enum": [
+                              "disconnect",
+                              "invalidJson"
+                            ]
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 200
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "normal"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 503
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "maintenance"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "minItems": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 200
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "normal"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 503
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "maintenance"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "required": [
+            "rules"
+          ]
+        }
+      ]
+    },
+    "POST /media": {
+      "description": "画像アップロードの通信テスト",
+      "anyOf": [
+        {
+          "type": "integer",
+          "enum": [
+            201,
+            400,
+            503
+          ]
+        },
+        {
+          "type": "string",
+          "enum": [
+            "success",
+            "invalid",
+            "maintenance"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "integer",
+              "enum": [
+                201,
+                400,
+                503
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "enum": [
+                "success",
+                "invalid",
+                "maintenance"
+              ]
+            },
+            "delay": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600000
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 600000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ],
+              "description": "遅延時間（ミリ秒）または [最小, 最大]"
+            },
+            "fault": {
+              "enum": [
+                "disconnect",
+                "invalidJson"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 201
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "success"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 400
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "invalid"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 503
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "maintenance"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "sequence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "delay": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 600000
+            },
+            "sequence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "enum": [
+                      201,
+                      400,
+                      503
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "enum": [
+                      "success",
+                      "invalid",
+                      "maintenance"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "status": {
+                        "type": "integer",
+                        "enum": [
+                          201,
+                          400,
+                          503
+                        ]
+                      },
+                      "pattern": {
+                        "type": "string",
+                        "enum": [
+                          "success",
+                          "invalid",
+                          "maintenance"
+                        ]
+                      },
+                      "delay": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 600000
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 600000
+                            },
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        ],
+                        "description": "遅延時間（ミリ秒）または [最小, 最大]"
+                      },
+                      "fault": {
+                        "enum": [
+                          "disconnect",
+                          "invalidJson"
+                        ]
+                      }
+                    },
+                    "allOf": [
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 201
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "success"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 400
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "invalid"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 503
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "maintenance"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "integer",
+              "enum": [
+                201,
+                400,
+                503
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "enum": [
+                "success",
+                "invalid",
+                "maintenance"
+              ]
+            },
+            "delay": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600000
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 600000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ],
+              "description": "遅延時間（ミリ秒）または [最小, 最大]"
+            },
+            "fault": {
+              "enum": [
+                "disconnect",
+                "invalidJson"
+              ]
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "when",
+                  "then"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "when": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "additionalProperties": false,
+                    "properties": {
+                      "params": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "query": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "headers": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "body": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "files": {
+                        "type": "object",
+                        "minProperties": 1
+                      }
+                    }
+                  },
+                  "then": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "enum": [
+                          201,
+                          400,
+                          503
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "success",
+                          "invalid",
+                          "maintenance"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "status": {
+                            "type": "integer",
+                            "enum": [
+                              201,
+                              400,
+                              503
+                            ]
+                          },
+                          "pattern": {
+                            "type": "string",
+                            "enum": [
+                              "success",
+                              "invalid",
+                              "maintenance"
+                            ]
+                          },
+                          "delay": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 600000
+                              },
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 600000
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            ],
+                            "description": "遅延時間（ミリ秒）または [最小, 最大]"
+                          },
+                          "fault": {
+                            "enum": [
+                              "disconnect",
+                              "invalidJson"
+                            ]
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 201
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "success"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 400
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "invalid"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 503
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "maintenance"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "minItems": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 201
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "success"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 400
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "invalid"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 503
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "maintenance"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "required": [
+            "rules"
+          ]
+        }
+      ]
+    },
+    "GET /users/{id}": {
+      "description": "プロフィール",
+      "anyOf": [
+        {
+          "type": "integer",
+          "enum": [
+            200,
+            401,
+            403,
+            404,
+            500,
+            503
+          ]
+        },
+        {
+          "type": "string",
+          "enum": [
+            "normal",
+            "unauthorized",
+            "forbidden",
+            "notFound",
+            "serverError",
+            "maintenance"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "integer",
+              "enum": [
+                200,
+                401,
+                403,
+                404,
+                500,
+                503
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "unauthorized",
+                "forbidden",
+                "notFound",
+                "serverError",
+                "maintenance"
+              ]
+            },
+            "delay": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600000
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 600000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ],
+              "description": "遅延時間（ミリ秒）または [最小, 最大]"
+            },
+            "fault": {
+              "enum": [
+                "disconnect",
+                "invalidJson"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 200
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "normal"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 401
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "unauthorized"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 403
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "forbidden"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 404
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "notFound"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 500
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "serverError"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 503
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "maintenance"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "sequence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "delay": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 600000
+            },
+            "sequence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "enum": [
+                      200,
+                      401,
+                      403,
+                      404,
+                      500,
+                      503
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "enum": [
+                      "normal",
+                      "unauthorized",
+                      "forbidden",
+                      "notFound",
+                      "serverError",
+                      "maintenance"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "status": {
+                        "type": "integer",
+                        "enum": [
+                          200,
+                          401,
+                          403,
+                          404,
+                          500,
+                          503
+                        ]
+                      },
+                      "pattern": {
+                        "type": "string",
+                        "enum": [
+                          "normal",
+                          "unauthorized",
+                          "forbidden",
+                          "notFound",
+                          "serverError",
+                          "maintenance"
+                        ]
+                      },
+                      "delay": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 600000
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 600000
+                            },
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        ],
+                        "description": "遅延時間（ミリ秒）または [最小, 最大]"
+                      },
+                      "fault": {
+                        "enum": [
+                          "disconnect",
+                          "invalidJson"
+                        ]
+                      }
+                    },
+                    "allOf": [
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 200
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "normal"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 401
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "unauthorized"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 403
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "forbidden"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 404
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "notFound"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 500
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "serverError"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 503
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "maintenance"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "integer",
+              "enum": [
+                200,
+                401,
+                403,
+                404,
+                500,
+                503
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "unauthorized",
+                "forbidden",
+                "notFound",
+                "serverError",
+                "maintenance"
+              ]
+            },
+            "delay": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600000
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 600000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ],
+              "description": "遅延時間（ミリ秒）または [最小, 最大]"
+            },
+            "fault": {
+              "enum": [
+                "disconnect",
+                "invalidJson"
+              ]
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "when",
+                  "then"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "when": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "additionalProperties": false,
+                    "properties": {
+                      "params": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "query": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "headers": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "body": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "files": {
+                        "type": "object",
+                        "minProperties": 1
+                      }
+                    }
+                  },
+                  "then": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "enum": [
+                          200,
+                          401,
+                          403,
+                          404,
+                          500,
+                          503
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "normal",
+                          "unauthorized",
+                          "forbidden",
+                          "notFound",
+                          "serverError",
+                          "maintenance"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "status": {
+                            "type": "integer",
+                            "enum": [
+                              200,
+                              401,
+                              403,
+                              404,
+                              500,
+                              503
+                            ]
+                          },
+                          "pattern": {
+                            "type": "string",
+                            "enum": [
+                              "normal",
+                              "unauthorized",
+                              "forbidden",
+                              "notFound",
+                              "serverError",
+                              "maintenance"
+                            ]
+                          },
+                          "delay": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 600000
+                              },
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 600000
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            ],
+                            "description": "遅延時間（ミリ秒）または [最小, 最大]"
+                          },
+                          "fault": {
+                            "enum": [
+                              "disconnect",
+                              "invalidJson"
+                            ]
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 200
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "normal"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 401
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "unauthorized"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 403
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "forbidden"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 404
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "notFound"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 500
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "serverError"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 503
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "maintenance"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "minItems": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 200
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "normal"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 401
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "unauthorized"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 403
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "forbidden"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 404
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "notFound"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 500
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "serverError"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 503
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "maintenance"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "required": [
+            "rules"
+          ]
+        }
+      ]
+    },
+    "GET /posts/{id}/comments": {
+      "description": "コメント",
+      "anyOf": [
+        {
+          "type": "integer",
+          "enum": [
+            200,
+            401,
+            403,
+            500,
+            503
+          ]
+        },
+        {
+          "type": "string",
+          "enum": [
+            "normal",
+            "empty",
+            "unauthorized",
+            "forbidden",
+            "serverError",
+            "maintenance"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "integer",
+              "enum": [
+                200,
+                401,
+                403,
+                500,
+                503
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "empty",
+                "unauthorized",
+                "forbidden",
+                "serverError",
+                "maintenance"
+              ]
+            },
+            "delay": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600000
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 600000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ],
+              "description": "遅延時間（ミリ秒）または [最小, 最大]"
+            },
+            "fault": {
+              "enum": [
+                "disconnect",
+                "invalidJson"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 200
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "normal",
+                      "empty"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 401
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "unauthorized"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 403
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "forbidden"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 500
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "serverError"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 503
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "maintenance"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "sequence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "delay": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 600000
+            },
+            "sequence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "enum": [
+                      200,
+                      401,
+                      403,
+                      500,
+                      503
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "enum": [
+                      "normal",
+                      "empty",
+                      "unauthorized",
+                      "forbidden",
+                      "serverError",
+                      "maintenance"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "status": {
+                        "type": "integer",
+                        "enum": [
+                          200,
+                          401,
+                          403,
+                          500,
+                          503
+                        ]
+                      },
+                      "pattern": {
+                        "type": "string",
+                        "enum": [
+                          "normal",
+                          "empty",
+                          "unauthorized",
+                          "forbidden",
+                          "serverError",
+                          "maintenance"
+                        ]
+                      },
+                      "delay": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 600000
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 600000
+                            },
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        ],
+                        "description": "遅延時間（ミリ秒）または [最小, 最大]"
+                      },
+                      "fault": {
+                        "enum": [
+                          "disconnect",
+                          "invalidJson"
+                        ]
+                      }
+                    },
+                    "allOf": [
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 200
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "normal",
+                                "empty"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 401
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "unauthorized"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 403
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "forbidden"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 500
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "serverError"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 503
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "maintenance"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "integer",
+              "enum": [
+                200,
+                401,
+                403,
+                500,
+                503
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "empty",
+                "unauthorized",
+                "forbidden",
+                "serverError",
+                "maintenance"
+              ]
+            },
+            "delay": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600000
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 600000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ],
+              "description": "遅延時間（ミリ秒）または [最小, 最大]"
+            },
+            "fault": {
+              "enum": [
+                "disconnect",
+                "invalidJson"
+              ]
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "when",
+                  "then"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "when": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "additionalProperties": false,
+                    "properties": {
+                      "params": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "query": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "headers": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "body": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "files": {
+                        "type": "object",
+                        "minProperties": 1
+                      }
+                    }
+                  },
+                  "then": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "enum": [
+                          200,
+                          401,
+                          403,
+                          500,
+                          503
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "normal",
+                          "empty",
+                          "unauthorized",
+                          "forbidden",
+                          "serverError",
+                          "maintenance"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "status": {
+                            "type": "integer",
+                            "enum": [
+                              200,
+                              401,
+                              403,
+                              500,
+                              503
+                            ]
+                          },
+                          "pattern": {
+                            "type": "string",
+                            "enum": [
+                              "normal",
+                              "empty",
+                              "unauthorized",
+                              "forbidden",
+                              "serverError",
+                              "maintenance"
+                            ]
+                          },
+                          "delay": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 600000
+                              },
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 600000
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            ],
+                            "description": "遅延時間（ミリ秒）または [最小, 最大]"
+                          },
+                          "fault": {
+                            "enum": [
+                              "disconnect",
+                              "invalidJson"
+                            ]
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 200
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "normal",
+                                    "empty"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 401
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "unauthorized"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 403
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "forbidden"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 500
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "serverError"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 503
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "maintenance"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "minItems": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 200
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "normal",
+                      "empty"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 401
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "unauthorized"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 403
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "forbidden"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 500
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "serverError"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 503
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "maintenance"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "required": [
+            "rules"
+          ]
+        }
+      ]
+    },
+    "GET /users/{id}/followers": {
+      "description": "フォロワー",
+      "anyOf": [
+        {
+          "type": "integer",
+          "enum": [
+            200,
+            401,
+            403,
+            500,
+            503
+          ]
+        },
+        {
+          "type": "string",
+          "enum": [
+            "normal",
+            "empty",
+            "unauthorized",
+            "forbidden",
+            "serverError",
+            "maintenance"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "integer",
+              "enum": [
+                200,
+                401,
+                403,
+                500,
+                503
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "empty",
+                "unauthorized",
+                "forbidden",
+                "serverError",
+                "maintenance"
+              ]
+            },
+            "delay": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600000
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 600000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ],
+              "description": "遅延時間（ミリ秒）または [最小, 最大]"
+            },
+            "fault": {
+              "enum": [
+                "disconnect",
+                "invalidJson"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 200
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "normal",
+                      "empty"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 401
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "unauthorized"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 403
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "forbidden"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 500
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "serverError"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 503
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "maintenance"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "sequence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "delay": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 600000
+            },
+            "sequence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "enum": [
+                      200,
+                      401,
+                      403,
+                      500,
+                      503
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "enum": [
+                      "normal",
+                      "empty",
+                      "unauthorized",
+                      "forbidden",
+                      "serverError",
+                      "maintenance"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "status": {
+                        "type": "integer",
+                        "enum": [
+                          200,
+                          401,
+                          403,
+                          500,
+                          503
+                        ]
+                      },
+                      "pattern": {
+                        "type": "string",
+                        "enum": [
+                          "normal",
+                          "empty",
+                          "unauthorized",
+                          "forbidden",
+                          "serverError",
+                          "maintenance"
+                        ]
+                      },
+                      "delay": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 600000
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 600000
+                            },
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        ],
+                        "description": "遅延時間（ミリ秒）または [最小, 最大]"
+                      },
+                      "fault": {
+                        "enum": [
+                          "disconnect",
+                          "invalidJson"
+                        ]
+                      }
+                    },
+                    "allOf": [
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 200
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "normal",
+                                "empty"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 401
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "unauthorized"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 403
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "forbidden"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 500
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "serverError"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ],
+                          "properties": {
+                            "status": {
+                              "const": 503
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "pattern": {
+                              "enum": [
+                                "maintenance"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "integer",
+              "enum": [
+                200,
+                401,
+                403,
+                500,
+                503
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "empty",
+                "unauthorized",
+                "forbidden",
+                "serverError",
+                "maintenance"
+              ]
+            },
+            "delay": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 600000
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 600000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ],
+              "description": "遅延時間（ミリ秒）または [最小, 最大]"
+            },
+            "fault": {
+              "enum": [
+                "disconnect",
+                "invalidJson"
+              ]
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "when",
+                  "then"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "when": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "additionalProperties": false,
+                    "properties": {
+                      "params": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "query": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "headers": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "body": {
+                        "type": "object",
+                        "minProperties": 1
+                      },
+                      "files": {
+                        "type": "object",
+                        "minProperties": 1
+                      }
+                    }
+                  },
+                  "then": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "enum": [
+                          200,
+                          401,
+                          403,
+                          500,
+                          503
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "normal",
+                          "empty",
+                          "unauthorized",
+                          "forbidden",
+                          "serverError",
+                          "maintenance"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "status": {
+                            "type": "integer",
+                            "enum": [
+                              200,
+                              401,
+                              403,
+                              500,
+                              503
+                            ]
+                          },
+                          "pattern": {
+                            "type": "string",
+                            "enum": [
+                              "normal",
+                              "empty",
+                              "unauthorized",
+                              "forbidden",
+                              "serverError",
+                              "maintenance"
+                            ]
+                          },
+                          "delay": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 600000
+                              },
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 600000
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            ],
+                            "description": "遅延時間（ミリ秒）または [最小, 最大]"
+                          },
+                          "fault": {
+                            "enum": [
+                              "disconnect",
+                              "invalidJson"
+                            ]
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 200
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "normal",
+                                    "empty"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 401
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "unauthorized"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 403
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "forbidden"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 500
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "serverError"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": 503
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "pattern": {
+                                  "enum": [
+                                    "maintenance"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "minItems": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 200
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "normal",
+                      "empty"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 401
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "unauthorized"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 403
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "forbidden"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 500
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "serverError"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "const": 503
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "maintenance"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "required": [
+            "rules"
+          ]
+        }
+      ]
+    }
+  }
+}

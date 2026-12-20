@@ -1,0 +1,9 @@
+type: object
+required: [id, name, age]
+properties:
+  id:
+    type: integer
+  name:
+    type: string
+  age:
+    type: integer

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../settings.schema.json
+# delay はミリ秒。省略時は config.yaml の global.delay。sequence は最後の応答を維持します。
+
+# 注文履歴
+# 200 normal — 成功
+# 401 unauthorized — 認証が必要です
+# 403 forbidden — アクセス権がありません
+# 500 serverError — サーバーエラー
+# 503 maintenance — メンテナンス中
+GET /orders:
+  status: 200
+  pattern: normal
+
+# 注文
+# 201 success — 成功
+# 401 unauthorized — 認証が必要です
+# 403 forbidden — アクセス権がありません
+# 409 failed — エラー
+# 500 serverError — サーバーエラー
+# 503 maintenance — メンテナンス中
+POST /orders:
+  status: 201
+  pattern: success

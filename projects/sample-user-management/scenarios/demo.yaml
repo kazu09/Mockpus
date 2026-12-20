@@ -1,0 +1,8 @@
+GET /users:
+  sequence:
+    - 500
+    - 500
+    - normal
+GET /families:
+  pattern: normal
+  delay: 500

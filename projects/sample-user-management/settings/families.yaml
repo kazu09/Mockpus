@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../settings.schema.json
+# delay はミリ秒。省略時は config.yaml の global.delay。sequence は最後の応答を維持します。
+
+# 家族一覧取得
+# 200 normal — 通常データ
+# 200 empty — データなし
+# 401 unauthorized — 認証が必要です
+# 403 forbidden — アクセス権がありません
+# 500 serverError — 内部エラー
+# 503 maintenance — メンテナンス中
+GET /families:
+  status: 500
+  pattern: serverError

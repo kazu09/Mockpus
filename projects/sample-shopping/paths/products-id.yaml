@@ -1,0 +1,54 @@
+get:
+  operationId: getProduct
+  summary: 商品詳細
+  responses:
+    "200":
+      description: 成功
+      content:
+        application/json:
+          examples:
+            normal:
+              externalValue: ../responses/products-id/normal.json
+            soldOut:
+              externalValue: ../responses/products-id/soldOut.json
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/products-id/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/products-id/forbidden.json
+    "404":
+      description: エラー
+      content:
+        application/json:
+          examples:
+            notFound:
+              externalValue: ../responses/products-id/notFound.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              externalValue: ../responses/products-id/serverError.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/products-id/maintenance.json
+  parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string

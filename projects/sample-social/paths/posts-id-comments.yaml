@@ -1,0 +1,47 @@
+get:
+  operationId: comments
+  summary: コメント
+  responses:
+    "200":
+      description: 成功
+      content:
+        application/json:
+          examples:
+            normal:
+              externalValue: ../responses/posts-id-comments/normal.json
+            empty:
+              externalValue: ../responses/posts-id-comments/empty.json
+    "401":
+      description: 認証が必要です
+      content:
+        application/json:
+          examples:
+            unauthorized:
+              externalValue: ../responses/posts-id-comments/unauthorized.json
+    "403":
+      description: アクセス権がありません
+      content:
+        application/json:
+          examples:
+            forbidden:
+              externalValue: ../responses/posts-id-comments/forbidden.json
+    "500":
+      description: サーバーエラー
+      content:
+        application/json:
+          examples:
+            serverError:
+              externalValue: ../responses/posts-id-comments/serverError.json
+    "503":
+      description: メンテナンス中
+      content:
+        application/json:
+          examples:
+            maintenance:
+              externalValue: ../responses/posts-id-comments/maintenance.json
+  parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string

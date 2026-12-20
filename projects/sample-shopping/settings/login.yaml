@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../settings.schema.json
+# delay はミリ秒。省略時は config.yaml の global.delay。sequence は最後の応答を維持します。
+
+# ログイン
+# 200 success — 成功
+# 401 unauthorized — 認証が必要です
+# 403 forbidden — アクセス権がありません
+# 500 serverError — サーバーエラー
+# 503 maintenance — メンテナンス中
+POST /login:
+  status: 200
+  pattern: success

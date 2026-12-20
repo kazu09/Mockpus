@@ -1,0 +1,17 @@
+server:
+  port: 3002
+  # 0.0.0.0 でLAN公開。通常はPC内だけで使う
+  host: 127.0.0.1
+  https: false
+log:
+  # minimal / normal / verbose（ヘッダーや本文も出力）
+  level: normal
+  color: true
+  timestamp: true
+  requestId: true
+  save: false  # true で logs/requests.jsonl に保存
+  mask: []     # 追加で隠す項目名
+global:
+  delay: 0
+# demo / mobile / maintenance / null
+scenario: null

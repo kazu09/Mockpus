@@ -1,0 +1,21 @@
+{
+  "posts": [
+    {
+      "id": 3,
+      "author": {
+        "name": "ユーザー3"
+      },
+      "text": "おはようございます ☕️ 3",
+      "comments": []
+    },
+    {
+      "id": 4,
+      "author": {
+        "name": "ユーザー4"
+      },
+      "text": "おはようございます ☕️ 4",
+      "comments": []
+    }
+  ],
+  "next": null
+}
