@@ -1,4 +1,4 @@
-# Mockpus
+# 🐙Mockpus
 
 対象バージョン **Mockpus v0.1.0-beta.1** <!-- mockpus-version -->
 
